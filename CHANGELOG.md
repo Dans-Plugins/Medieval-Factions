@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- The permission check made by `/f role set` was tightened: the `SET_MEMBER_ROLE` faction permission is now needed for the role the player holds now as well as for the new role, as `/f kick` already required. `mf.force.role` and bypass are unchanged. No stored data changes.
 - The Dynmap API the plugin is compiled against moves from `dynmap-api` 2.2 (2015) to `dynmap-api` 3.8 plus `DynmapCoreAPI` 3.8, where the marker API now lives (#1852). Neither is bundled into the plugin jar; the installed Dynmap still provides them at runtime. The Dynmap methods the plugin calls compile to the same signatures as before, so servers running an older Dynmap are not expected to be affected.
 - Usage reporting now counts a `command` event only when a player runs the command. Commands run from the console, by command blocks or dispatched by another plugin are no longer reported: one server's plugin running `/power` every two ticks had sent about 500,000 events, swamping every real use. Nothing about how commands work changes.
 - The usage-reporting "Details" link (startup notice, `config.yml` and the docs) now points at https://danielstephenson.dev/usage-reporting, a public page; the previous link led to a private repository and returned 404 for everyone. The vendored trace client is now 0.6.1, which carries the same link in the `plugins/trace/config.yml` header it writes. Details: https://github.com/Stephenson-Software/trace-client-java/releases/tag/0.6.1.

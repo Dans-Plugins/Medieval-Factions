@@ -406,7 +406,7 @@ Rivals are stored apart from alliances, wars and vassalage (table `mf_faction_ri
 
 ### `/faction role set [player] [role]` or `/f role set [player] [role]`
 **Permission:** `mf.role.set` (default: true)  
-**Description:** Sets a player's role in the faction.  
+**Description:** Sets a player's role in the faction. The faction permission `SET_MEMBER_ROLE` is needed for the new role and for the role the player holds now. Players cannot set their own role. `mf.force.role` and bypass skip these checks.  
 **Usage:** `/f role set PlayerName Officer`
 
 ### `/faction role create [name]` or `/f role create [name]`

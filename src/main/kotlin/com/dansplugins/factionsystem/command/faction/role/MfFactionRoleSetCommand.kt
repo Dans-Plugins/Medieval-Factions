@@ -85,11 +85,12 @@ class MfFactionRoleSetCommand(private val plugin: MedievalFactions) : CommandExe
                     sender.sendMessage("$RED${plugin.language["CommandFactionRoleSetInvalidTargetRole"]}")
                     return@Runnable
                 }
+                // Moving a member needs SET_MEMBER_ROLE for the role they hold now as well as for the new one, as `/f kick` does.
+                val currentTargetRole = faction.getRole(targetMfPlayer.id)
                 if (!mfPlayer.isBypassEnabled && forcedFactionId == null) {
-                    if (role == null || !role.hasPermission(
-                            faction,
-                            plugin.factionPermissions.setMemberRole(targetRole.id)
-                        )
+                    if (role == null ||
+                        !role.hasPermission(faction, plugin.factionPermissions.setMemberRole(targetRole.id)) ||
+                        (currentTargetRole != null && !role.hasPermission(faction, plugin.factionPermissions.setMemberRole(currentTargetRole.id)))
                     ) {
                         sender.sendMessage("$RED${plugin.language["CommandFactionRoleSetNoFactionPermission"]}")
                         return@Runnable
