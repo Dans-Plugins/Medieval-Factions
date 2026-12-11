@@ -72,6 +72,8 @@ class MfDuelService(
 
     fun save(invite: MfDuelInvite) = resultFrom {
         val result = duelInviteRepo.upsert(invite)
+        // Both repositories keep one row per inviter/invitee pair, so the cache must too (#2235).
+        duelInvites.removeIf { it.inviterId == result.inviterId && it.inviteeId == result.inviteeId }
         duelInvites.add(result)
         return@resultFrom result
     }.mapFailure { exception ->
