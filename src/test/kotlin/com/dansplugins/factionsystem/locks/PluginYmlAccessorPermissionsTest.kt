@@ -18,7 +18,6 @@ class PluginYmlAccessorPermissionsTest {
         val permissions = root["permissions"] as Map<String, Map<String, Any>>
         listOf(
             "mf.accessors.list",
-            "mf.checkaccess",
             "mf.accessors.add",
             "mf.grantaccess",
             "mf.accessors.remove",
@@ -27,5 +26,8 @@ class PluginYmlAccessorPermissionsTest {
             assertNotNull(permissions[node], "$node is not declared in plugin.yml")
             assertEquals(true, permissions[node]?.get("default"), "$node default")
         }
+        // mf.checkaccess is op by default so servers that deny only mf.accessors.list keep that denial.
+        assertNotNull(permissions["mf.checkaccess"], "mf.checkaccess is not declared in plugin.yml")
+        assertEquals("op", permissions["mf.checkaccess"]?.get("default"), "mf.checkaccess default")
     }
 }

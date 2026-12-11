@@ -552,7 +552,7 @@ Armour stands and item frames are identified by entity id instead of coordinates
 - `/accessors remove entity [entity id] (player)`
 
 ### `/accessors list`
-**Permission:** `mf.accessors.list` or `mf.checkaccess` (default: true for `mf.accessors.list`; `mf.checkaccess` is not declared in `plugin.yml`)  
+**Permission:** `mf.accessors.list` or `mf.checkaccess` (default: true for `mf.accessors.list`, op for `mf.checkaccess`)  
 **Aliases:** `/accessoren list`, `/accesseurs list`  
 **Description:** Right-click on a locked block to view who can access it.  
 **Usage:** `/accessors list`
