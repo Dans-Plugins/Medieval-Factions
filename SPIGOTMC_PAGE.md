@@ -18,7 +18,7 @@ Medieval Factions is a comprehensive system of mechanics that allows for the sim
 - Faction laws and governance systems
 - Full Dynmap integration for territory visualization
 - PlaceholderAPI support for custom displays
-- Multi-language support (English, Spanish, Russian, Portuguese, German, Dutch)
+- Multi-language support (English, German, French, Brazilian Portuguese)
 
 The development of the fifth major version of MF was led by [alyphen](https://github.com/renbinden) (creator of [RPKit](https://github.com/RP-Kit/RPKit/wiki)). Huge thanks to her!
 
@@ -80,9 +80,9 @@ The development of the fifth major version of MF was led by [alyphen](https://gi
 4. Configure the plugin in `plugins/MedievalFactions/config.yml` (optional)
 
 ### Requirements
-- **Minecraft Version:** 1.16.5+ (check specific version compatibility)
+- **Minecraft Version:** 1.19.4 or newer (the tested versions are listed in [`minecraft-versions.json`](https://github.com/Dans-Plugins/Medieval-Factions/blob/main/minecraft-versions.json))
 - **Server Software:** Spigot, Paper, or any Spigot-based server
-- **Java Version:** Java 8 or higher
+- **Java Version:** Java 17 or higher
 
 ### Optional Integrations
 
@@ -116,7 +116,7 @@ Medieval Factions has comprehensive documentation available on GitHub:
 - **[Placeholders](https://github.com/Dans-Plugins/Medieval-Factions/wiki/Placeholders)** - PlaceholderAPI integration
 
 ### Developer Resources
-- **[External API Documentation](https://github.com/Dans-Plugins/Medieval-Factions/wiki/External-API-Documentation)** - For creating add-ons
+- **[REST API Usage Guide](https://github.com/Dans-Plugins/Medieval-Factions/blob/main/API_USAGE.md)** - The opt-in HTTP API for integrating other plugins and tools
 - **[Developer Notes](https://github.com/Dans-Plugins/Medieval-Factions/wiki/Developer-Notes)** - Technical documentation
 - **[Contributing Guide](https://github.com/Dans-Plugins/Medieval-Factions/blob/main/CONTRIBUTING.md)** - How to contribute to the project
 
@@ -136,7 +136,7 @@ Medieval Factions has comprehensive documentation available on GitHub:
 /f claim
 ```
 Stand in a chunk and run this command to claim it. You can also use:
-- `/f claim 2` - Claim in a 2-chunk radius (5x5 area)
+- `/f claim 2` - Claim a circle of radius 2 chunks (13 chunks)
 - `/f claim auto` - Toggle auto-claiming as you walk
 
 **3. Set Your Faction Home**
@@ -224,7 +224,7 @@ Medieval Factions is perfect for:
 
 ### For Developers
 - **Creating Add-ons:** Use [FactionsBridge](https://www.spigotmc.org/resources/factionsbridge.89716/) for cross-plugin compatibility
-- **External API:** [API Documentation](https://github.com/Dans-Plugins/Medieval-Factions/wiki/External-API-Documentation)
+- **REST API:** [REST API Usage Guide](https://github.com/Dans-Plugins/Medieval-Factions/blob/main/API_USAGE.md) (opt-in, off by default)
 - **Contributing:** [Contribution Guidelines](https://github.com/Dans-Plugins/Medieval-Factions/blob/main/CONTRIBUTING.md)
 
 ---
@@ -232,12 +232,10 @@ Medieval Factions is perfect for:
 ## 🌐 Multi-Language Support
 
 Medieval Factions is available in multiple languages:
-- English (en-US)
-- Spanish (es-ES)
-- Russian (ru-RU)
-- Brazilian Portuguese (pt-BR)
+- English (en-US, en-GB)
 - German (de-DE)
-- Dutch (nl-NL)
+- French (fr-FR)
+- Brazilian Portuguese (pt-BR)
 
 Change the language in `config.yml`:
 ```yaml
@@ -318,7 +316,7 @@ You are free to use, modify, and distribute this software, provided that:
 - **Excellent Documentation:** Extensive guides and API documentation
 - **Community Support:** Active Discord community and developer support
 - **Open Source:** GPL-3.0 licensed with public GitHub repository
-- **Multi-Language:** Supports 6+ languages
+- **Multi-Language:** Ships with 5 language files
 - **Integration Ready:** Works with Dynmap, PlaceholderAPI, and more
 - **Proven Track Record:** Used on hundreds of servers since 2020
 

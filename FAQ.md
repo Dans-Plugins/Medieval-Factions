@@ -28,6 +28,7 @@ step-by-step walkthroughs see the [User Guide](USER_GUIDE.md).
 - [Power](#power)
   - [Can I stop a player's power from changing?](#can-i-stop-a-players-power-from-changing)
   - [Can players see their power without running a command?](#can-players-see-their-power-without-running-a-command)
+  - [Can a faction be disbanded when its owner runs out of power?](#can-a-faction-be-disbanded-when-its-owner-runs-out-of-power)
 - [War and Peace](#war-and-peace)
   - [Can two factions go straight back to war after making peace?](#can-two-factions-go-straight-back-to-war-after-making-peace)
   - [Can an admin start or end a war between two other factions?](#can-an-admin-start-or-end-a-war-between-two-other-factions)
@@ -41,9 +42,12 @@ step-by-step walkthroughs see the [User Guide](USER_GUIDE.md).
   - [How can I see where the claim borders are?](#how-can-i-see-where-the-claim-borders-are)
   - [How do I stop factions claiming spawn?](#how-do-i-stop-factions-claiming-spawn)
   - [Can I stop factions claiming land far from their territory?](#can-i-stop-factions-claiming-land-far-from-their-territory)
+  - [What shapes can I claim in?](#what-shapes-can-i-claim-in)
 - [Roles](#roles)
   - [Can roles have a prefix in chat?](#can-roles-have-a-prefix-in-chat)
   - [How do I change the order of roles?](#how-do-i-change-the-order-of-roles)
+- [Admin Permissions](#admin-permissions)
+  - [What do the `mf.force` permissions do?](#what-do-the-mfforce-permissions-do)
 - [Storage](#storage)
   - [Do I need a database?](#do-i-need-a-database)
 - [Other Plugins](#other-plugins)
@@ -241,6 +245,19 @@ scoreboard that another plugin has already given the player.
 
 See [Power Scoreboard](CONFIG.md#power-scoreboard) in CONFIG.md.
 
+### Can a faction be disbanded when its owner runs out of power?
+
+Yes, if `factions.leaderZeroPowerDisbandsFaction` is set to `true` (it is `false` by default). The faction is
+then disbanded when a death takes a member holding its `Owner` role from above 0 power to 0. Power lost while
+offline, power set with `/power set`, and an owner who was already at 0 do not count. If the faction has several
+`Owner` members, any one of them is enough.
+
+The disband works like `/f disband`: the `FactionDisbandEvent` is raised, claims and gates are released, and the
+members are told. If `factions.zeroPowerFactionsGetDisbanded` already disbands the faction on that death, this
+setting adds nothing.
+
+See [`factions.leaderZeroPowerDisbandsFaction`](CONFIG.md#factionsleaderzeropowerdisbandsfaction) in CONFIG.md.
+
 ## War and Peace
 
 ### Can two factions go straight back to war after making peace?
@@ -351,6 +368,22 @@ middle of enemy land: they must take the edge chunks first.
 
 See [`factions.maxClaimDistance`](CONFIG.md#factionsmaxclaimdistance) in CONFIG.md.
 
+### What shapes can I claim in?
+
+Several, all from the chunk you are standing in:
+
+- `/f claim` claims that one chunk; `/f claim 2` (or `/f claim circle 2`) claims a circle of radius 2 chunks.
+- `/f claim square 3` claims a 3x3 square; `/f claim rectangle 5 2` claims 5 chunks east-west by 2 north-south.
+  A side can be up to `factions.maxClaimRadius` x 2 + 1 chunks (7 at the default radius of 3).
+- `/f claim auto` claims each chunk you walk into until you run it again.
+- `/f claim fill` claims the unclaimed chunks enclosed by your faction's land.
+
+Every shape uses power for each chunk, and the server's claim limits apply to all of them.
+
+See [`/f claim [radius]`](COMMANDS.md#faction-claim-radius-or-f-claim-radius) and
+[`/f claim square` / `rectangle`](COMMANDS.md#faction-claim-square-size--faction-claim-rectangle-sizex-sizez)
+in COMMANDS.md.
+
 ## Roles
 
 ### Can roles have a prefix in chat?
@@ -367,6 +400,18 @@ COMMANDS.md.
 
 `/f role move <role> up` or `/f role move <role> down` moves a role one place in the list, for example to list
 a new Duke role above Member. The order only changes how roles are listed; it grants and removes nothing.
+
+## Admin Permissions
+
+### What do the `mf.force` permissions do?
+
+Each `mf.force.*` node (all `default: op`) lets an admin act on a faction they are not in, or ignore a rule, with
+a command that already exists. For example, `mf.force.kick` lets `/f kick FactionName Player` kick from any
+faction, and `mf.force.declarewar` lets `/f declarewar A B` put two other factions at war. When a faction is
+named, its own role permissions are not checked, but the command's base node (such as `mf.kick`) is still
+needed. `mf.force.*` grants all of them.
+
+See [Force Permissions](COMMANDS.md#force-permissions) in COMMANDS.md for the full list.
 
 ## Storage
 
