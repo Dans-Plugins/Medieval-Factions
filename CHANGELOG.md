@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- The `%medievalfactions_faction_flag_<flag>%` placeholder never matched a flag whose name has capital letters (`alliesCanInteractWithLand`, `vassalageTreeCanInteractWithLand`, `allowFriendlyFire`, `acceptBonusPower`, `enableMobProtection`, `liegeChainCanInteractWithLand`, `protectVillagerTrade`, `allowMobGriefing`) and returned nothing, because the requested name is lowercased before it is compared with the flag's name. The flag name is now lowercased too, so the flag is found however the placeholder is capitalised. Placeholders for `neutral` and `color` already worked. No config or storage change.
+
 ## [11.3.0] – 2026-12-05
 
 ### Changed
