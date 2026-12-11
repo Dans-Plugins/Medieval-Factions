@@ -104,6 +104,37 @@ class RelationshipControllerTest {
         verify(context).status(HttpStatus.OK)
     }
 
+    @Test
+    fun getAll_MutualAlliance_ReturnsOneEntryPerStoredDirection() {
+        // Characterisation: a mutual alliance is stored as two directed rows (A -> B and B -> A,
+        // each saved by its own side), so getAll lists it twice, once per direction. Each stored
+        // row appears exactly once; nothing is duplicated and nothing is merged.
+        val a = MfFactionId(UUID.randomUUID().toString())
+        val b = MfFactionId(UUID.randomUUID().toString())
+        val factionA = mock(MfFaction::class.java)
+        val factionB = mock(MfFaction::class.java)
+        `when`(factionA.id).thenReturn(a)
+        `when`(factionB.id).thenReturn(b)
+        `when`(factionService.factions).thenReturn(listOf(factionA, factionB))
+        val aToB = createMockRelationship(a, b)
+        val bToA = createMockRelationship(b, a)
+        `when`(relationshipService.getRelationships(a)).thenReturn(listOf(aToB))
+        `when`(relationshipService.getRelationships(b)).thenReturn(listOf(bToA))
+        var body: Any? = null
+        `when`(context.json(anyObject())).thenAnswer {
+            body = it.arguments[0]
+            context
+        }
+
+        controller.getAll(context)
+
+        val dtos = (body as List<*>).map { it as com.dansplugins.factionsystem.api.dto.RelationshipDto }
+        org.junit.jupiter.api.Assertions.assertEquals(
+            listOf(Triple(a.value, b.value, "ALLY"), Triple(b.value, a.value, "ALLY")),
+            dtos.map { Triple(it.factionId, it.targetFactionId, it.type) }
+        )
+    }
+
     private fun createMockRelationship(
         factionId: MfFactionId = MfFactionId(UUID.randomUUID().toString()),
         targetId: MfFactionId = MfFactionId(UUID.randomUUID().toString())
