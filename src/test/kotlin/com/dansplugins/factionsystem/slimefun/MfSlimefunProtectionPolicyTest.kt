@@ -13,6 +13,7 @@ import com.dansplugins.factionsystem.player.MfPlayer
 import com.dansplugins.factionsystem.player.MfPlayerId
 import com.dansplugins.factionsystem.player.MfPlayerService
 import com.dansplugins.factionsystem.service.Services
+import com.dansplugins.factionsystem.utils.MfServerVersion
 import io.github.thebusybiscuit.slimefun4.libraries.dough.protection.Interaction
 import io.github.thebusybiscuit.slimefun4.libraries.dough.protection.ProtectionModule
 import org.bukkit.Location
@@ -23,6 +24,8 @@ import org.bukkit.block.Block
 import org.bukkit.block.data.BlockData
 import org.bukkit.block.data.type.Door
 import org.bukkit.configuration.file.FileConfiguration
+import org.bukkit.entity.Animals
+import org.bukkit.entity.Monster
 import org.bukkit.entity.Player
 import org.bukkit.plugin.Plugin
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -158,6 +161,22 @@ class MfSlimefunProtectionPolicyTest {
 
         `when`(claimFaction.flags).thenReturn(MfFlagValues(plugin, mapOf("enableMobProtection" to false)))
         assertTrue(uut.isAllowed(offlinePlayer, location, MfSlimefunAction.ATTACK_ENTITY))
+    }
+
+    @Test
+    fun attackingAHostileMobIsNotRestrictedByMobProtection() {
+        // enableMobProtection protects non-hostile mobs only, as EntityDamageByEntityListener applies it
+        MfServerVersion.versionProvider = { "1.18.2" }
+        MfServerVersion.resetForTesting()
+        `when`(world.getNearbyEntities(location, 0.5, 1.0, 0.5)).thenReturn(listOf(mock(Monster::class.java)))
+        assertTrue(uut.isAllowed(offlinePlayer, location, MfSlimefunAction.ATTACK_ENTITY))
+
+        // A passive mob at the same spot, alone or beside a hostile one, stays protected
+        val passive = mock(Animals::class.java)
+        `when`(world.getNearbyEntities(location, 0.5, 1.0, 0.5)).thenReturn(listOf(passive))
+        assertFalse(uut.isAllowed(offlinePlayer, location, MfSlimefunAction.ATTACK_ENTITY))
+        `when`(world.getNearbyEntities(location, 0.5, 1.0, 0.5)).thenReturn(listOf(mock(Monster::class.java), passive))
+        assertFalse(uut.isAllowed(offlinePlayer, location, MfSlimefunAction.ATTACK_ENTITY))
     }
 
     @Test

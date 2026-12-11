@@ -5,12 +5,15 @@ import com.dansplugins.factionsystem.slimefun.MfSlimefunAction.ATTACK_ENTITY
 import com.dansplugins.factionsystem.slimefun.MfSlimefunAction.ATTACK_PLAYER
 import com.dansplugins.factionsystem.slimefun.MfSlimefunAction.BREAK_BLOCK
 import com.dansplugins.factionsystem.slimefun.MfSlimefunAction.INTERACT_BLOCK
+import com.dansplugins.factionsystem.utils.MfHostileMobChecker
 import org.bukkit.Location
 import org.bukkit.OfflinePlayer
 import org.bukkit.block.data.BlockData
 import org.bukkit.block.data.type.Door
 import org.bukkit.block.data.type.Gate
 import org.bukkit.block.data.type.TrapDoor
+import org.bukkit.entity.LivingEntity
+import org.bukkit.entity.Player
 
 /**
  * Decides whether a player may use, break or place a Slimefun block or item at a location, by
@@ -28,7 +31,9 @@ import org.bukkit.block.data.type.TrapDoor
  *   for breaking and `factions.wartimeInteractableBlocks` for using a block, and
  *   `factions.nonMembersCanInteractWithDoors` for doors, trapdoors and fence gates.
  * - Attacking a non-player entity in a claim is only restricted when the claim's faction has the
- *   `enableMobProtection` flag on.
+ *   `enableMobProtection` flag on, and never for a hostile mob, as in the entity damage listener. Slimefun
+ *   passes only the target's location, so the mobs at that spot are looked up; if any is not hostile, or none
+ *   is found, the mob is protected.
  */
 class MfSlimefunProtectionPolicy(private val plugin: MedievalFactions) {
 
@@ -41,6 +46,7 @@ class MfSlimefunProtectionPolicy(private val plugin: MedievalFactions) {
         if (action == ATTACK_ENTITY) {
             val claimFaction = plugin.services.factionService.getFaction(claim.factionId) ?: return true
             if (!claimFaction.flags[plugin.flags.enableMobProtection]) return true
+            if (isOnlyHostileMobsAt(location)) return true
         }
         // A player Medieval Factions has not seen yet belongs to no faction, so is an outsider everywhere
         val mfPlayer = plugin.services.playerService.getPlayer(player) ?: return false
@@ -55,6 +61,13 @@ class MfSlimefunProtectionPolicy(private val plugin: MedievalFactions) {
             }
             else -> false
         }
+    }
+
+    private fun isOnlyHostileMobsAt(location: Location): Boolean {
+        val mobs = location.world?.getNearbyEntities(location, 0.5, 1.0, 0.5)
+            ?.filter { it is LivingEntity && it !is Player }
+            .orEmpty()
+        return mobs.isNotEmpty() && mobs.all { MfHostileMobChecker.isHostileMob(it) }
     }
 
     private fun isDoor(blockData: BlockData) = blockData is Door || blockData is TrapDoor || blockData is Gate
