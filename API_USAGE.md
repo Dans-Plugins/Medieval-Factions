@@ -56,7 +56,7 @@ Check if the API is running and get the plugin version.
 ```json
 {
   "status": "healthy",
-  "version": "5.7.0-alpha-1"
+  "version": "11.3.1"
 }
 ```
 
@@ -82,7 +82,7 @@ Retrieve a list of all factions.
     "maxPower": 200.0,
     "memberCount": 5,
     "home": {
-      "world": "world",
+      "world": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
       "x": 100.5,
       "y": 64.0,
       "z": -200.3
@@ -111,7 +111,7 @@ Retrieve a specific faction by its UUID.
   "maxPower": 200.0,
   "memberCount": 5,
   "home": {
-    "world": "world",
+    "world": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
     "x": 100.5,
     "y": 64.0,
     "z": -200.3
@@ -152,7 +152,7 @@ Retrieve a specific faction by its name.
 
 #### Get All Players
 
-Retrieve a list of all players.
+Retrieve a list of all players who are members of a faction (players without a faction are not included).
 
 **GET** `/api/players`
 
@@ -176,6 +176,8 @@ Retrieve a specific player by their UUID.
 
 **Parameters:**
 - `id` (path): Player UUID
+
+The `name` field can be `null` and `factionId` is `null` when the player is not in a faction.
 
 **Response (200 OK):**
 ```json
