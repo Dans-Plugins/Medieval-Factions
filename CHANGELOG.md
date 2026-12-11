@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- A duel invite saved twice for the same two players could no longer be found: `/duel accept` and `/duel cancel` said no invite existed until the server restarted (#2235). The plugin's in-memory copy kept both saves while storage kept one; it now keeps one per inviter and invitee. It could happen when two `/duel challenge` commands for the same pair ran at once, or through an add-on calling `MfDuelService.save` twice. No storage change.
+
 ## [11.3.0] – 2026-12-05
 
 ### Changed
