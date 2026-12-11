@@ -321,7 +321,7 @@ Controls player vs player combat mechanics.
 ### `pvp.friendlyFire`
 **Type:** Boolean  
 **Default:** `false`  
-**Description:** When `true`, faction members can damage each other (unless overridden by faction flag).
+**Description:** When `true`, faction members can damage each other in every faction. When `false`, each faction's `allowFriendlyFire` flag decides.
 
 ### `pvp.grantPowerToKillerIfVictimHasZeroPower`
 **Type:** Boolean  
@@ -599,7 +599,7 @@ flowchart TD
 ### `factions.allowNeutrality`
 **Type:** Boolean  
 **Default:** `false`  
-**Description:** When `true`, allows factions to declare themselves as neutral, preventing them from participating in wars. When `false`, the `neutral` flag is cleared on every faction that has it at the next startup.
+**Description:** When `true`, allows factions to set the `neutral` flag. War cannot be declared on a neutral faction, and a neutral faction cannot be invoked as an ally in a war. When `false`, the `neutral` flag is cleared on every faction that has it at the next startup.
 
 ### `factions.warDeclarationRequiresApproval`
 **Type:** Boolean  
@@ -694,12 +694,12 @@ These settings define the default values for faction flags when a new faction is
 ### `factions.defaults.flags.vassalageTreeCanInteractWithLand`
 **Type:** Boolean  
 **Default:** `false`  
-**Description:** Default setting for whether vassals can interact with their liege's land.
+**Description:** Default setting for whether members of a faction's vassals (its whole vassal tree) can interact with that faction's land.
 
 ### `factions.defaults.flags.liegeChainCanInteractWithLand`
 **Type:** Boolean  
 **Default:** `false`  
-**Description:** Default setting for whether lieges can interact with their vassal's land.
+**Description:** Default setting for whether members of a faction's lieges (its whole liege chain) can interact with that faction's land.
 
 ### `factions.defaults.flags.neutral`
 **Type:** Boolean  
@@ -718,7 +718,7 @@ These settings define the default values for faction flags when a new faction is
 ### `factions.defaults.flags.allowFriendlyFire`
 **Type:** Boolean  
 **Default:** `false`  
-**Description:** Default setting for whether faction members can damage each other.
+**Description:** Default setting for whether faction members can damage each other. Has no effect while `pvp.friendlyFire` is `true`.
 
 ### `factions.defaults.flags.acceptBonusPower`
 **Type:** Boolean  
@@ -733,7 +733,7 @@ These settings define the default values for faction flags when a new faction is
 ### `factions.defaults.flags.enableMobProtection`
 **Type:** Boolean  
 **Default:** Not currently set in config.yml (uses hardcoded default of `false`)  
-**Description:** Default setting for whether hostile mobs are protected from damage by non-members in faction territory. While the flag is available for factions to set, this config option is not currently implemented in the default config file.  
+**Description:** Default setting for whether non-members are stopped from attacking non-hostile mobs (animals, villagers and the like) in faction territory. Hostile mobs are never protected. `MfFlags` reads this key, but the shipped `config.yml` does not list it, so unless it is added every faction starts with `false`.  
 **Note:** Factions can still set this flag individually using `/f flag set enableMobProtection [true/false]`.
 
 ### `factions.defaults.flags.allowMobGriefing`
