@@ -333,6 +333,9 @@ permissions:
   mf.accessors.list:
     description: Allows listing accessors for a locked block
     default: true
+  mf.checkaccess:
+    description: Allows listing accessors for a locked block (checked together with mf.accessors.list)
+    default: true
   mf.accessors.add:
     description: Allows adding accessors to locked blocks
     default: true

@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- The remove button in `/faction law list` is now shown only to players who hold both `mf.law.remove` and `mf.removelaw`, the two nodes `/faction law remove` requires; before, holding either one showed a button whose click was refused. The `mf.checkaccess` node, which `/accessors list` accepts as an alternative to `mf.accessors.list`, is now declared in `plugin.yml` (default `true`, like `mf.grantaccess` and `mf.revokeaccess`), so permission plugins list it; grants of it keep working and no command behaviour changes.
+
 ## [11.3.0] – 2026-12-05
 
 ### Changed
