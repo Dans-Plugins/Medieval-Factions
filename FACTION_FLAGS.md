@@ -138,15 +138,16 @@ flowchart TD
 ### neutral
 **Type:** Boolean (true/false)  
 **Default:** `false` (configurable in config.yml)  
-**Description:** Declares your faction as neutral, preventing participation in wars.
+**Description:** Declares your faction as neutral, so war cannot be declared on it.
 
 **Impact:**
-- When `true`: Your faction cannot declare war, be declared war upon, or participate in conflicts
-- When `false`: Your faction can engage in normal diplomatic and military activities
+- When `true`: Other factions cannot declare war on your faction (`MfFactionDeclareWarCommand.kt:100`, `MfForcedDiplomacy.kt:88`), and your faction cannot be invoked into a war as an ally (`MfFactionInvokeCommand.kt:76`). If your faction or its liege is neutral, `/f declareindependence` ends the vassalage without starting a war (`MfFactionDeclareIndependenceCommand.kt:62`)
+- When `false`: Your faction can be the target of war declarations and invocations as usual
+
+The code does not stop a neutral faction from declaring war itself.
 
 **Requirements:**
-- Server must have `factions.allowNeutrality` set to `true` in config.yml
-- May have additional restrictions based on server rules
+- Server must have `factions.allowNeutrality` set to `true` in config.yml. While it is `false`, setting `neutral` to `true` is refused, and the flag is cleared on every faction that has it at the next startup
 
 **Use Cases:**
 - Merchant factions that want to trade with everyone
@@ -159,11 +160,6 @@ flowchart TD
 /f flag set neutral true
 /f flag set neutral false
 ```
-
-**Important Notes:**
-- Neutral factions typically cannot have vassals or lieges
-- Changing from neutral to non-neutral may have a cooldown period
-- Some servers may disable this feature entirely
 
 ---
 
@@ -227,9 +223,9 @@ flowchart TD
 ```
 
 **Important Notes:**
-- This overrides the global `pvp.friendlyFire` config setting for your faction
+- The global `pvp.friendlyFire` config setting wins when it is `true`: friendly fire is then allowed in every faction. When it is `false`, this flag decides for each faction
+- Applies to melee and projectile hits, splash potions and lingering potion clouds (`EntityDamageByEntityListener.kt:73`, `PotionSplashListener.kt:50`, `AreaEffectCloudApplyListener.kt:52`)
 - Does not affect the `/duel` command system
-- May interact with other PVP-related plugins
 
 ---
 
@@ -262,17 +258,16 @@ flowchart TD
 
 ### enableMobProtection
 **Type:** Boolean (true/false)  
-**Default:** `false` (not configurable in config.yml - uses hardcoded default)  
-**Description:** Controls whether hostile mobs are protected from damage by non-members in your faction territory.
+**Default:** `false` (`factions.defaults.flags.enableMobProtection` is read but is not in the shipped config.yml, so it is `false` unless an admin adds the key)  
+**Description:** Controls whether non-members can attack non-hostile mobs (animals, villagers, pets and the like) in your faction territory. Hostile mobs are never protected.
 
 **Impact:**
-- When `true`: Non-members cannot attack or kill mobs in your territory
+- When `true`: Players who are not allowed to interact with your land cannot damage non-hostile mobs there, directly or with projectiles (`EntityDamageByEntityListener.kt:43-50`)
 - When `false`: Anyone can kill mobs in your territory
 
 **Use Cases:**
-- Set to `true` to protect mob farms and grinders from outsiders
+- Set to `true` to protect livestock farms and pets from outsiders
 - Set to `false` for open hunting grounds
-- Useful for protecting named pets or special mobs
 
 **Command:**
 ```
@@ -282,18 +277,20 @@ flowchart TD
 
 **Important Notes:**
 - This does not affect mob spawning rates
-- May interact with the global `factions.mobsSpawnInFactionTerritory` setting
-- Does not prevent mob spawning, only mob damage
+- Hostile mobs (anything that counts as an `Enemy`/`Monster`) can always be attacked, so a mob grinder is not protected by this flag
+- Players with bypass enabled and `mf.bypass` are allowed through and see a message
+- Does not prevent mob spawning (see `factions.mobsSpawnInFactionTerritory`), only mob damage
+- With `slimefun.protection.enabled` on, this flag also gates Slimefun items used on entities (`MfSlimefunProtectionPolicy.kt:43`); that check does not skip hostile mobs
 
 ---
 
 ### protectVillagerTrade
 **Type:** Boolean (true/false)  
 **Default:** `true` (configurable in config.yml)  
-**Description:** Controls whether villager trading is restricted to faction members in your territory.
+**Description:** Controls whether villager trading is restricted to players who may interact with your land.
 
 **Impact:**
-- When `true`: Only faction members can trade with villagers in your territory
+- When `true`: Only players allowed to interact with your land (members, plus allies, vassals or lieges when the matching flag is on) can trade with villagers in your territory (`PlayerInteractEntityListener.kt:62`). Players with bypass enabled and `mf.bypass` are let through
 - When `false`: Anyone can trade with villagers in your territory
 
 **Use Cases:**
@@ -308,7 +305,8 @@ flowchart TD
 ```
 
 **Important Notes:**
-- This prevents non-members from right-clicking villagers to open trade GUI
+- This prevents outsiders from right-clicking villagers to open the trade GUI
+- Villagers are handled by this flag alone; `factions.nonMembersCanInteractWithEntities` does not apply to them
 - Does not affect villager breeding or movement
 - Helps prevent theft of good villager trades
 
@@ -356,7 +354,7 @@ factions:
       color: random  # or a specific hex color like '#FF0000'
       allowFriendlyFire: false
       acceptBonusPower: true
-      enableMobProtection: false
+      enableMobProtection: false  # not in the shipped config.yml; false when the key is missing
       protectVillagerTrade: true
       allowMobGriefing: true
 ```
