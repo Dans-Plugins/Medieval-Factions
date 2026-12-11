@@ -31,6 +31,15 @@ The main faction command can be accessed using any of the following aliases:
 - `/f`
 - `/fraktion` (German)
 
+Some `/f` subcommands also have shorter or alternative names:
+- `/f ba` - same as `/f breakalliance`
+- `/f dw` - same as `/f declarewar`
+- `/f mp` - same as `/f makepeace`
+- `/f vassalise` and `/f declinevassalisation` - British spellings of `/f vassalize` and `/f declinevassalization`
+- `/f flags` - same as `/f flag`
+- `/f rename [name]` - same as `/f set name [name]`
+- `/f dev` - developer commands, only available when `dev.enableDevCommands` is `true` in `config.yml` (default: `false`)
+
 ## General Commands
 
 ### `/faction help` or `/f help`
@@ -543,7 +552,7 @@ Armour stands and item frames are identified by entity id instead of coordinates
 - `/accessors remove entity [entity id] (player)`
 
 ### `/accessors list`
-**Permission:** `mf.accessors.list` (default: true)  
+**Permission:** `mf.accessors.list` or `mf.checkaccess` (default: true for `mf.accessors.list`; `mf.checkaccess` is not declared in `plugin.yml`)  
 **Aliases:** `/accessoren list`, `/accesseurs list`  
 **Description:** Right-click on a locked block to view who can access it.  
 **Usage:** `/accessors list`
@@ -683,13 +692,13 @@ Armour stands and item frames are identified by entity id instead of coordinates
 **Usage:** `/f bypass`
 
 ### `/faction admin create [name]` or `/f admin create [name]`
-**Permission:** `mf.admin.create` (default: op)  
+**Permission:** `mf.admin.create` and `mf.admin` (both required; default: op)  
 **Description:** Creates a leaderless faction that can exist without members.  
 **Usage:** `/f admin create FactionName`  
 **Notes:** Requires `allowLeaderlessFactions` to be enabled in config.
 
 ### `/faction admin setleader [player] [faction]` or `/f admin setleader [player] [faction]`
-**Permission:** `mf.admin.setleader` (default: op)  
+**Permission:** `mf.admin.setleader` and `mf.admin` (both required; default: op)  
 **Description:** Makes a player the leader of a faction by giving them its Owner role. A player in no faction is added to the faction; a current member of the faction is moved into the Owner role. A player who belongs to a different faction is refused.  
 **Usage:** `/f admin setleader PlayerName FactionName`  
 **Notes:** If the faction has no role named `Owner` (for example because its members deleted it), the role is recreated from the default Owner template — with permissions over the faction's existing roles — before the player is assigned to it. The sender is told, and the recreation is written to the server log. Promoting a current member does not count against `factions.maxMembers`; a member who already holds the Owner role is reported as already the leader and nothing is changed.
@@ -779,6 +788,7 @@ The `mf.admin` permission grants access to all admin commands including:
 - `mf.approve` - Approve/deny pending faction actions
 - `mf.dpc` - Manage DPC community API settings
 - `mf.addons` - List known add-ons and which are installed
+- `mf.updatenotice` - Receive the update notice on join
 
 ### Force Permissions
 The `mf.force.*` nodes (all `default: op`) do not add new commands — each one changes the behavior of an existing command or listener. They are documented with the command they affect; this table is an index.
