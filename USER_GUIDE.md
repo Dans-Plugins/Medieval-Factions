@@ -173,7 +173,7 @@ Operators can force join any faction:
 
 3. **Verify the claim**:
    ```
-   /f checkclaim
+   /f claim check
    ```
 
 #### Claiming Multiple Chunks
@@ -775,7 +775,7 @@ A lock protects one block, but a wall can be broken around it. A locked area pro
 3. Give access: `/f area add vault Steve`, or `/f area add vault role Officer` for every Officer. Each area has its own list, so a vault can admit Officers while an armoury admits Guards.
 4. `/f area list` shows your areas, and `/f area delete vault` removes one you no longer need.
 
-A faction can have as many areas as it needs, each with its own name. Locked areas do not replace block locks: `/f lock` still protects single blocks, and a player listed on a locked chest inside an area can still open it. More answers are in the [FAQ](FAQ.md#locked-areas).
+A faction can have as many areas as it needs, each with its own name. Locked areas do not replace block locks: `/lock` still protects single blocks, and a player listed on a locked chest inside an area can still open it. More answers are in the [FAQ](FAQ.md#locked-areas).
 
 Setting areas up needs the `MANAGE_LOCKED_AREAS` role permission, which the Owner has. Members with that permission, and players with `/f bypass` on, are never refused inside an area. Areas do not stop players from walking in, and they do not protect armour stands, item frames or other entities; they cover placing, breaking and using blocks (doors, chests, buttons and so on).
 
@@ -1080,7 +1080,7 @@ While a duel lasts:
 - Check current power: `/f power`
 
 **"This land is already claimed"**
-- **Solution**: Use `/f checkclaim` to see who owns it
+- **Solution**: Use `/f claim check` to see who owns it
 - Try claiming adjacent unclaimed land
 - View map: `/f map`
 
