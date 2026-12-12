@@ -86,7 +86,7 @@ class MfFactionLawListCommand(private val plugin: MedievalFactions) : CommandExe
                         val (number, law) = entry as LawListEntry.Law
                         lazy {
                             val buttonList: MutableList<TextComponent> = mutableListOf()
-                            if ((sender.hasPermission("mf.law.remove") || sender.hasPermission("mf.removelaw")) && role.hasPermission(faction, plugin.factionPermissions.removeLaw)) {
+                            if (canRemoveLaws(sender) && role.hasPermission(faction, plugin.factionPermissions.removeLaw)) {
                                 val deleteButton = TextComponent("✖ ")
                                 deleteButton.color = SpigotChatColor.RED
                                 deleteButton.clickEvent = ClickEvent(RUN_COMMAND, "/faction law remove ${law.id.value}")
@@ -187,3 +187,7 @@ class MfFactionLawListCommand(private val plugin: MedievalFactions) : CommandExe
         args: Array<out String>
     ) = emptyList<String>()
 }
+
+/** `/faction law remove` needs both nodes, so the remove button is shown only to senders holding both. */
+internal fun canRemoveLaws(sender: CommandSender) =
+    sender.hasPermission("mf.law.remove") && sender.hasPermission("mf.removelaw")
