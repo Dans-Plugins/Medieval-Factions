@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [11.4.0] – 2026-12-11
+
 ### Fixed
 
 - With Slimefun protection on, `enableMobProtection` no longer stops Slimefun weapons and tools hitting hostile mobs in a protected claim, matching how the flag already treats ordinary attacks: only non-hostile mobs are protected. Slimefun reports just the target's location, so the mobs there are looked up; a spot holding any non-hostile mob stays protected. Nothing else changes.

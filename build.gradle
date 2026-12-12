@@ -7,7 +7,7 @@ plugins {
 }
 
 group = "com.dansplugins"
-version = "11.3.1-SNAPSHOT"
+version = "11.4.0"
 
 def repoUsername = ""
 def repoPassword = ""
