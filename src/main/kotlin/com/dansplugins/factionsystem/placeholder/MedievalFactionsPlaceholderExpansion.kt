@@ -65,7 +65,7 @@ class MedievalFactionsPlaceholderExpansion(private val plugin: MedievalFactions)
                     if (matchingAllyFaction != null) return isPlayerFactionAlly(player, matchingAllyFaction)
                 }
                 if (paramsLowercase.startsWith("faction_flag_")) {
-                    val matchingFlag = plugin.flags.singleOrNull { paramsLowercase == "faction_flag_" + it.name }
+                    val matchingFlag = plugin.flags.singleOrNull { paramsLowercase == "faction_flag_" + it.name.lowercase() }
                     if (matchingFlag != null) return getFactionFlagValue(player, matchingFlag)
                 }
                 return null

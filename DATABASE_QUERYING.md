@@ -196,6 +196,7 @@ Medieval Factions uses the following tables:
 | `mf_faction_chat_member` | Chat channel membership |
 | `mf_law` | Faction laws with ordering |
 | `mf_faction_relationship` | Faction relationships (ally, at war, vassal, liege) |
+| `mf_faction_rival` | Factions a faction has marked as rivals |
 | `mf_claimed_chunk` | Territory claims by world, chunk x, and chunk z |
 | `mf_gate` | Gate structures with coordinates and status |
 | `mf_locked_block` | Player-locked blocks/containers |
